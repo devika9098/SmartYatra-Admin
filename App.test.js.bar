@@ -1,0 +1,29 @@
+import { render, screen } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+
+// Helper function to wrap App with Router
+const renderWithRouter = (ui) => {
+  return render(<BrowserRouter>{ui}</BrowserRouter>);
+};
+
+// Test 1: App renders without crashing
+test('renders SmartYatra app', () => {
+  renderWithRouter(<App />);
+  const heading = screen.getByText(/SmartYatra/i);
+  expect(heading).toBeInTheDocument();
+});
+
+// Test 2: Login page loads initially
+test('renders login page initially', () => {
+  renderWithRouter(<App />);
+  const emailInput = screen.getByPlaceholderText(/Email/i);
+  expect(emailInput).toBeInTheDocument();
+});
+
+// Test 3: Demo credentials visible
+test('shows demo credentials on login page', () => {
+  renderWithRouter(<App />);
+  const demoText = screen.getByText(/admin@smartyatra.com/i);
+  expect(demoText).toBeInTheDocument();
+});
